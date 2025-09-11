@@ -92,29 +92,45 @@ void supprimer(){
    scanf("%d",&idd2);
                 for(i=0;i<A.nbrAvions;i++){
                     if (idd2==A.infos[i].id){  
-                    for( int j=idd2;j<A.nbrAvions;j++){
-                        A.infos[j-1]=A.infos[j];
+                        A.infos[i]=A.infos[i+1];
                         A.nbrAvions--;
                     }  
 
             }     
         }
-    }   
+    
     int idd3  ;        
 void rechercher(){
+     
      printf("entrer l id du avion:");
      scanf("%d",&idd3);
      for(i=0;i<A.nbrAvions;i++){
       if (idd3==A.infos[i].id){
-        printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
-      
+        
+         
+          printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
+         }
+         
+          }
+    
+    
+void triid(){
+    int tmp;
+      for(i=0;i<A.nbrAvions;i++){
+        for(int j=i+1;A.nbrAvions;j++){
+          if (A.infos[i].id>A.infos[j].id)
+          {
+            tmp=A.infos[i].id;
+            A.infos[i].id=A.infos[j].id;
+            A.infos[j].id=tmp;
+          }
+          
+        }
       }
-// void tri(){
-      
-// }      
+}      
 
 
-}
+
 int main(){
     aeroport A;
     int idd;
@@ -134,7 +150,7 @@ int main(){
     printf("6--Trier les avions.\n");
     scanf("%d",&choix);
     switch(choix){
-        case 1: ajouter(N);
+        case 1: ajouter();
                 goto label;
                 break;
         case 2:afficher();
