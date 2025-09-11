@@ -16,46 +16,84 @@ typedef struct{
     Avions infos[100];
 }aeroport;
 aeroport A;
+
+int idAuto = 1;
 int i;
 int N;
+int choix2;
 void ajouter(){
     printf("entrer le nombre des avions :") ;
                 scanf("%d",&N);
                 
                 
                 for( i=0;i<N;i++){
-                    printf("modele d avion %d",i+1);
+                    printf("modele d avion :%d",i+1);
                     scanf("%s",A.infos[i].model);
                     printf("entrer sa capacite :");
-                    scanf("%d",A.infos[i].capacite);
+                    scanf("%d",&A.infos[i].capacite);
                     printf("statut: \n");
-                    scanf("%s",A.infos[i].statut);
-                    
-                    
+                    printf("1--Disponible: \n");
+                    printf("2--En vol: \n");
+                    printf("3--EN maintenance: \n");
+                    scanf("%d",&choix2);
+                    switch(choix2){
+                        case 1: strcpy(A.infos[i].statut,"Disponible");
+                        break;
+                        case 2:strcpy(A.infos[i].statut,"En vol");
+                        break;
+                        case 3:strcpy(A.infos[i].statut,"EN maintenance");
+                        break;
+
+                    }
+                    A.infos[A.nbrAvions].id=idAuto;
+                    idAuto++;
+                    A.nbrAvions++;
                 }
-                A.nbrAvions=N;
-                A.infos[i].id=i+1;
 
 }
 void afficher(){
     for(i=0;i<N;i++){
-               printf("%s-%d-%s",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut);}
+               printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
 }
-void modifier(int idd){
+int choix3;
+int idd;
+void modifier(){
     printf("entrer l id du avion:");
-                scanf("%d",idd);
-                A.infos[i].id=i+1;
-                for(i=0;i<N;i++){
+                scanf("%d",&idd);
+                
+                for(i=0;i<A.nbrAvions;i++){
                     if (idd==A.infos[i].id){
-                        printf("nouveau : ");
+                        printf("modele d avion %d",i+1);
                         scanf("%s",A.infos[i].model);
-                        printf("nouvelle capacite :");
-                        scanf("%d",A.infos[i].capacite);
-                        printf("statut: ");
-                        scanf("%s",A.infos[i].statut);
+                        printf("entrer sa capacite :");
+                        scanf("%d",&A.infos[i].capacite);
+                        printf("statut: \n");
+                        printf("1--Disponible: \n");
+                        printf("2--En vol: \n");
+                        printf("3--EN maintenance: \n");
+                        scanf("%d",&choix3);
+                    switch(choix3){
+                        case 1: strcpy(A.infos[i].statut,"Disponible");
+                        break;
+                        case 2:strcpy(A.infos[i].statut,"En vol");
+                        break;
+                        case 3:strcpy(A.infos[i].statut,"EN maintenance");
+                        break;
+
                     }
                 }                  
-}
+
+                            }            }
+void supprimer(){
+   printf("entrer l id du avion:");
+                scanf("%d",&idd); 
+                for(i=0;i<A.nbrAvions;i++){
+                    if (idd==A.infos[i].id){
+                        A.infos[i]=A.infos[i+1];
+                    }
+                    A.nbrAvions--;
+                }   
+            }                  
 
 int main(){
     aeroport A;
@@ -63,7 +101,7 @@ int main(){
     int nbr;
     char AR[]="mohammedV";
     int N;
-    int choix,choix2;
+    int choix;
     printf("entrer le nom de l aeroport: ");
     scanf("%s",A.nom);
     if(strcmp(A.nom,AR)==0){
@@ -72,44 +110,23 @@ int main(){
     printf("2--Afficher la liste des avions.\n");
     printf("3--Modifier un avion .\n");
     printf("4--Supprimer un avion.\n");
-    
     printf("5--Rechercher un avion.\n");
     printf("6--Trier les avions.\n");
     scanf("%d",&choix);
     switch(choix){
         case 1: ajouter(N);
-        // case 1: printf("entrer le nombre des avions :") ;
-        //         scanf("%d",&N);
-        //         nbr=0;
-        //         int i;
-        //         for( i=0;i<N;i++){
-        //             printf("avion %d",i+1);
-        //             scanf("%s",A.infos[nbr].model);
-        //             printf("entrer sa capacite :");
-        //             scanf("%d",A.infos[nbr].capacite);
-        //             printf("statut: \n");
-
-        //             scanf("%s",A.infos[nbr].statut);
-                    
-        //             nbr++;
-        //         }
-        //         A.nbrAvions=nbr;
-        //         A.infos[nbr].id=i+1;
                 goto label;
                 break;
         case 2:afficher();
-        goto label;
-        break;
-        
-        // printf("entrer l id du avion:");
-        //         scanf("%d",idd);
-        //         A.infos[nbr].id=i+1;
-        //         for(i=0;i<N;i++){
-        //             if (idd==A.infos[nbr].id){
-                        
-        //             }
-                    
-        //         }   
+               goto label;
+               break;
+        case 3: modifier(idd);
+               goto label;
+               break;
+        case 4: supprimer();
+                goto label;
+                break;     
+   
 
                 
     }
