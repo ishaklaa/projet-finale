@@ -60,6 +60,7 @@ void afficher(){
 int choix3;
 
 void modifier(int idd){
+
     printf("entrer l id du avion:");
                 scanf("%d",&idd);
                 
@@ -115,7 +116,18 @@ void rechercher(){
          }
          
           }
-    
+char idd4[20];
+void recherchermod(){
+    printf("entrer le modele: ");
+    scanf("%s",idd4);
+    for(i=0;i<A.nbrAvions;i++){
+      if (strcasecmp(idd4,A.infos[i].model)==0){
+        
+         
+          printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
+         }
+
+}   
     
 void triid(){
     Avions tmp;
@@ -161,7 +173,7 @@ void trimod(){
 
 int main(){
     aeroport A;
-    int idd,choix4;
+    int idd,choix4,choix5;
     int nbr;
     char AR[]="mohammedV";
     int N;
@@ -182,30 +194,72 @@ int main(){
             
                 goto label;
                 break;
-        case 2:afficher();
-               goto label;
+        case 2:if(A.nbrAvions==0){
+                 printf("ajouter une avion premierement:\n");
+                 goto label;
+                 }
+                 
+                 else{
+                 afficher();
+               
+               goto label;}
                break;
-        case 3: modifier(idd);
-               goto label;
+        case 3:if(A.nbrAvions==0){
+                 printf("ajouter une avion premierement:\n");
+                 goto label;
+                 }
+                 
+                 else{
+               modifier(idd);
+               goto label;}
                break;
-        case 4: supprimer();
+        case 4: if(A.nbrAvions==0){
+                 printf("ajouter une avion premierement:\n");
+                 goto label;
+                 }
+                 else{
+                supprimer();
                 goto label;
-                break;     
-        case 5: rechercher();
+                break;     }
+        case 5: if(A.nbrAvions==0){
+                 printf("ajouter une avion premierement:\n");
+                 goto label;
+                 }
+                 else{
+                recherche:
+                printf("rechercher par: \n");
+                printf("1--id:\n");
+                printf("2--model:\n");
+                scanf("%d",&choix5);
+                switch(choix5){
+                    case 1: rechercher();
+                            break;
+                    case 2: recherchermod();
+                            break;
+                    default: goto recherche;               
+                }
                 goto label;
-                break;
-        case 6: printf("trier par:\n"); 
+                break;}
+        case 6: if(A.nbrAvions==0){
+                 printf("ajouter une avion premierement:\n");
+                 goto label;
+                 }
+                 else{
+                triers:    
+                printf("trier par:\n"); 
                 printf("1--modele:\n");     
                 printf("2--capacite:\n");    
                 scanf("%d",&choix4);
                 switch(choix4){
                     case 1:
                         trimod();
-                        afficher();
+                        
                         break;
                     case 2:tricap();
                            goto label;
-                           break;          
+                           break;  
+                    default: goto triers;
+                           }    
                 }   
    
 
