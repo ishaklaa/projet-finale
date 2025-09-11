@@ -27,7 +27,7 @@ void ajouter(){
                 
                 
                 for( i=0;i<N;i++){
-                    printf("modele d avion :%d",i+1);
+                    printf("modele d avion %d :",i+1);
                     scanf("%s",A.infos[i].model);
                     printf("entrer sa capacite :");
                     scanf("%d",&A.infos[i].capacite);
@@ -56,14 +56,14 @@ void afficher(){
                printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
 }
 int choix3;
-int idd;
-void modifier(){
+
+void modifier(int idd){
     printf("entrer l id du avion:");
                 scanf("%d",&idd);
                 
                 for(i=0;i<A.nbrAvions;i++){
                     if (idd==A.infos[i].id){
-                        printf("modele d avion %d",i+1);
+                        printf("modele d avion %d :",i+1);
                         scanf("%s",A.infos[i].model);
                         printf("entrer sa capacite :");
                         scanf("%d",&A.infos[i].capacite);
@@ -84,17 +84,32 @@ void modifier(){
                 }                  
 
                             }            }
+int idd2;                           
 void supprimer(){
    printf("entrer l id du avion:");
-                scanf("%d",&idd); 
+   scanf("%d",&idd2);
                 for(i=0;i<A.nbrAvions;i++){
-                    if (idd==A.infos[i].id){
-                        A.infos[i]=A.infos[i+1];
-                    }
-                    A.nbrAvions--;
-                }   
-            }                  
+                    if (idd2==A.infos[i].id){  
+                    for( int j=idd2;j<A.nbrAvions;j++){
+                        A.infos[j-1]=A.infos[j];
+                        A.nbrAvions--;
+                    }  
 
+            }     
+        }
+    }   
+    int idd3  ;        
+void rechercher(){
+     printf("entrer l id du avion:");
+     scanf("%d",&idd3);
+     for(i=0;i<A.nbrAvions;i++){
+      if (idd3==A.infos[i].id){
+        printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
+      
+      }
+
+
+}
 int main(){
     aeroport A;
     int idd;
@@ -126,6 +141,9 @@ int main(){
         case 4: supprimer();
                 goto label;
                 break;     
+        case 5: rechercher();
+                goto label;
+                break;    
    
 
                 
