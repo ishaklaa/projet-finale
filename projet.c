@@ -18,15 +18,16 @@ typedef struct{
 aeroport A;
 
 int idAuto = 1;
-int i;
+int i=0;
 int N;
 int choix2;
 void ajouter(){
-    printf("entrer le nombre des avions :") ;
-                scanf("%d",&N);
+    // printf("entrer le nombre des avions :") ;
+    //             scanf("%d",&N);
                 
                 
-                for( i=0;i<N;i++){
+    //             for( i=0;i<N;i++){
+                    
                     printf("modele d avion %d :",i+1);
                     scanf("%s",A.infos[i].model);
                     printf("entrer sa capacite :");
@@ -46,13 +47,14 @@ void ajouter(){
 
                     }
                     A.infos[A.nbrAvions].id=idAuto;
+                    i++;
                     idAuto++;
                     A.nbrAvions++;
-                }
+                // }
 
 }
 void afficher(){
-    for(i=0;i<N;i++){
+    for(i=0;i<A.nbrAvions;i++){
                printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
 }
 int choix3;
@@ -107,6 +109,9 @@ void rechercher(){
         printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
       
       }
+// void tri(){
+      
+// }      
 
 
 }
@@ -117,9 +122,9 @@ int main(){
     char AR[]="mohammedV";
     int N;
     int choix;
-    printf("entrer le nom de l aeroport: ");
-    scanf("%s",A.nom);
-    if(strcmp(A.nom,AR)==0){
+    do{printf("entrer le nom de l aeroport: ");
+    scanf("%s",A.nom);}
+    while(strcmp(A.nom,AR)!=0);
     label :
     printf("1--Ajouter un avion.\n");
     printf("2--Afficher la liste des avions.\n");
@@ -148,7 +153,7 @@ int main(){
 
                 
     }
-    }
+    
 
 
 
