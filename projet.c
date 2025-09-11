@@ -90,13 +90,16 @@ int idd2;
 void supprimer(){
    printf("entrer l id du avion:");
    scanf("%d",&idd2);
-                for(i=0;i<A.nbrAvions;i++){
-                    if (idd2==A.infos[i].id){  
-                        A.infos[i]=A.infos[i+1];
-                        A.nbrAvions--;
-                    }  
+                for(int j=idd2-1;j<A.nbrAvions;j++){
+                    A.infos[j]=A.infos[j+1];
+                    
+                    // if (idd2==A.infos[i].id){  
+                    //     A.infos[i]=A.infos[i+1];
+                    //     A.nbrAvions--;
+                    // }  
 
-            }     
+            }    
+            A.nbrAvions--; 
         }
     
     int idd3  ;        
@@ -115,25 +118,50 @@ void rechercher(){
     
     
 void triid(){
-    int tmp;
+    Avions tmp;
       for(i=0;i<A.nbrAvions;i++){
         for(int j=i+1;A.nbrAvions;j++){
           if (A.infos[i].id>A.infos[j].id)
           {
-            tmp=A.infos[i].id;
-            A.infos[i].id=A.infos[j].id;
-            A.infos[j].id=tmp;
+            tmp=A.infos[i];
+            A.infos[i]=A.infos[j];
+            A.infos[j]=tmp;
           }
           
         }
       }
-}      
+}    
+void tricap(){
+    Avions tmp;
+    for(i=0;i<A.nbrAvions;i++){
+        for(int j=i+1;j<A.nbrAvions;j++){
+            if(A.infos[i].capacite>A.infos[j].capacite){
+                tmp=A.infos[i];
+                A.infos[i]=A.infos[j];
+                A.infos[j]=tmp;
 
+            }
+        }
+    }
 
+}  
+
+void trimod(){
+      Avions tmp;
+    for(i=0;i<A.nbrAvions;i++){
+        for(int j=i+1;j<A.nbrAvions;j++){
+          if(strcasecmp(A.infos[i].model,A.infos[j].model)>0);
+          tmp=A.infos[i];
+          A.infos[i]=A.infos[j];
+          A.infos[j]=tmp;
+        }
+
+}
+}
 
 int main(){
     aeroport A;
-    int idd;
+    int idd,choix4;
     int nbr;
     char AR[]="mohammedV";
     int N;
@@ -151,6 +179,7 @@ int main(){
     scanf("%d",&choix);
     switch(choix){
         case 1: ajouter();
+            
                 goto label;
                 break;
         case 2:afficher();
@@ -164,10 +193,23 @@ int main(){
                 break;     
         case 5: rechercher();
                 goto label;
-                break;    
+                break;
+        case 6: printf("trier par:\n"); 
+                printf("1--modele:\n");     
+                printf("2--capacite:\n");    
+                scanf("%d",&choix4);
+                switch(choix4){
+                    case 1:
+                        trimod();
+                        afficher();
+                        break;
+                    case 2:tricap();
+                           goto label;
+                           break;          
+                }   
    
 
-                
+         default: goto label;       
     }
     
 
