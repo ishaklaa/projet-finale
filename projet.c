@@ -48,7 +48,6 @@ void ajouter(){
                         break;
                         default:goto statuta;
                         break;
-
                     }
                     A.infos[A.nbrAvions].id=idAuto;
                     i++;
@@ -184,11 +183,11 @@ void tricap(){
 void trimod(){
       Avions tmp;
     for(i=0;i<A.nbrAvions;i++){
-        for(int j=0;j<A.nbrAvions-1;j++){
-          if(stricmp(A.infos[j].model,A.infos[j+1].model)>0);
-          tmp=A.infos[j];
-          A.infos[j]=A.infos[j+1];
-          A.infos[j+1]=tmp;
+        for(int j=i+1;j<A.nbrAvions;j++){
+          if(stricmp(A.infos[i].model,A.infos[j+1].model)>0);
+          tmp=A.infos[i];
+          A.infos[i]=A.infos[j];
+          A.infos[j]=tmp;
         }
 
 }
@@ -316,7 +315,9 @@ int main(){
                     default: goto triers;
                            }    
                 
-        case 7:printf("le nombre total: %d\n",A.nbrAvions);
+        case 7:
+               
+               printf("le nombre total: %d\n",A.nbrAvions);
                stdispo();
                stmain();
                stvol();
