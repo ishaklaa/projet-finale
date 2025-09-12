@@ -64,11 +64,11 @@ void afficher(){
 int choix3;
 
 void modifier(int idd){
-    modif:
+    
     printf("entrer l id du avion:");
                 scanf("%d",&idd);
-                for(i=0;i<A.nbrAvions;i++){
-                if(idd==A.infos[i].id){
+                
+                
                 for(i=0;i<A.nbrAvions;i++){
                     if (idd==A.infos[i].id){
                         printf("modele d avion %d :",i+1);
@@ -92,23 +92,19 @@ void modifier(int idd){
 
                     }
                 } 
-                       else{
-                          printf("l id n existe pas:\n");
-                          goto modif;
-
-                       }   
+                       
             } 
-            }              
+                          
 
-                            }            }
+                                        }
 int idd2;                           
 void supprimer(){
-   suprim:
+   
    printf("entrer l id du avion:");
    scanf("%d",&idd2);
 
-                for(i=0;i<A.nbrAvions;i++){
-                if(idd2==A.infos[i].id){
+                
+                
                 for(int j=idd2-1;j<A.nbrAvions;j++){
                     A.infos[j]=A.infos[j+1];
                     
@@ -119,21 +115,16 @@ void supprimer(){
 
             }    
             A.nbrAvions--; 
-        }
-        else {
-         printf("l id n existe pas:\n");
-        goto suprim;
-    }
+        
+        
     
-    }
+    
 }
     
     
     int idd3  ;        
 void rechercher(){
-    rechid:
-     for(i=0;i<A.nbrAvions;i++){
-     if(idd3==A.infos[i].id){
+     
      printf("entrer l id du avion:");
      scanf("%d",&idd3);
      for(i=0;i<A.nbrAvions;i++){
@@ -141,26 +132,20 @@ void rechercher(){
         
          
           printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
-         }}
-         else{
-            printf("ce id n existe pas:\n");
-            goto rechid;
          }
-        }
+         
+        
          
           }
 char idd4[20];
 void recherchermod(){
-    rechm:
+
     printf("entrer le modele: ");
     scanf("%s",idd4);
     for(i=0;i<A.nbrAvions;i++){
       if (strcasecmp(idd4,A.infos[i].model)==0){
           printf("%s-%d-%s-%d\n",A.infos[i].model,A.infos[i].capacite,A.infos[i].statut,A.infos[i].id);}
-          else {
-            printf("ce modele n existe pas:\n");
-            goto rechm;
-         }
+          
          }
          
 
@@ -207,6 +192,52 @@ void trimod(){
 
 }
 }
+void stdispo(){
+    int nbr1=0;
+    for(i=0;i<A.nbrAvions;i++){
+        if(strcmp(A.infos[i].statut,"Disponible")==0){
+        nbr1++;}
+        
+    }
+    printf("les avions dispo:%d\n",nbr1);
+}
+void stmain(){
+    int nbr2=0;
+    for(i=0;i<A.nbrAvions;i++){
+        if(strcmp(A.infos[i].statut,"EN maintenance")==0){
+        nbr2++;}
+        
+}printf("les avions en maintenance :%d\n",nbr2);
+}
+void stvol(){
+    int nbr3=0;
+    for(i=0;i<A.nbrAvions;i++){
+        if(strcmp(A.infos[i].statut,"En vol")==0){
+        nbr3++;}
+        
+} 
+     printf("les avions en vol :%d\n",nbr3);
+}
+void maxcap(){
+    int max=A.infos[0].capacite;
+    for(i=0;i<A.nbrAvions;i++){
+        if (max<A.infos[i].capacite){
+            max=A.infos[i].capacite;
+
+        }
+    }
+     printf("la plus grande capacite:%d\n", max);
+}
+void mincap(){
+    int min=A.infos[0].capacite;
+    for(i=0;i<A.nbrAvions;i++){
+        if (min>A.infos[i].capacite){
+            min=A.infos[i].capacite;
+
+        }
+    }
+    printf("la plus petite capacite:%d\n", min);
+}
 
 int main(){
     aeroport A;
@@ -225,9 +256,11 @@ int main(){
     printf("4--Supprimer un avion.\n");
     printf("5--Rechercher un avion.\n");
     printf("6--Trier les avions.\n");
+    printf("7--statistiques:\n");
     scanf("%d",&choix);
     switch(choix){
-        case 1: ajouter();
+        case 1: 
+                ajouter();
             
                 goto label;
                 break;
@@ -268,7 +301,7 @@ int main(){
                 switch(choix4){
                     case 1:
                         trimod();
-                        
+                        goto label;
                         break;
                     case 2:tricap();
                            goto label;
@@ -276,10 +309,18 @@ int main(){
                     default: goto triers;
                            }    
                 
-   
+        case 7:
+               stdispo();
+               stmain();
+               stvol();
+               maxcap();
+               mincap();
+              
 
          default: goto label;       
     }
+
+
     
 
 
