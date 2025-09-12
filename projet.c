@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include<string.h>
+#include<stdlib.h>
 
 
 typedef struct{
@@ -183,17 +184,18 @@ void tricap(){
 void trimod(){
       Avions tmp;
     for(i=0;i<A.nbrAvions;i++){
-        for(int j=i+1;j<A.nbrAvions;j++){
-          if(strcasecmp(A.infos[i].model,A.infos[j].model)>0);
-          tmp=A.infos[i];
-          A.infos[i]=A.infos[j];
-          A.infos[j]=tmp;
+        for(int j=0;j<A.nbrAvions-1;j++){
+          if(stricmp(A.infos[j].model,A.infos[j+1].model)>0);
+          tmp=A.infos[j];
+          A.infos[j]=A.infos[j+1];
+          A.infos[j+1]=tmp;
         }
 
 }
 }
+int nbr1=0;
 void stdispo(){
-    int nbr1=0;
+    
     for(i=0;i<A.nbrAvions;i++){
         if(strcmp(A.infos[i].statut,"Disponible")==0){
         nbr1++;}
@@ -238,6 +240,10 @@ void mincap(){
     }
     printf("la plus petite capacite:%d\n", min);
 }
+void coeff(){
+    float coeff=(nbr1/A.nbrAvions)*100;
+    printf("le coeff d occupation : %d\n",coeff);
+}
 
 int main(){
     aeroport A;
@@ -257,6 +263,7 @@ int main(){
     printf("5--Rechercher un avion.\n");
     printf("6--Trier les avions.\n");
     printf("7--statistiques:\n");
+   
     scanf("%d",&choix);
     switch(choix){
         case 1: 
@@ -309,13 +316,14 @@ int main(){
                     default: goto triers;
                            }    
                 
-        case 7:
+        case 7:printf("le nombre total: %d\n",A.nbrAvions);
                stdispo();
                stmain();
                stvol();
                maxcap();
                mincap();
-              
+               coeff();
+        
 
          default: goto label;       
     }
